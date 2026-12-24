@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meko Context POC - Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; line-height: 1.5; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; } h2 { margin-top: 2rem; font-size: 1.2rem; }
+  .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin: 0.8rem 0; }
+  .pass { color: #137333; font-weight: 600; } .fail { color: #b3261e; font-weight: 600; }
+  .refused { color: #b06000; font-weight: 600; }
+  code, .cite { background: #f1f3f4; padding: 0.1rem 0.35rem; border-radius: 4px; font-size: 0.85em; }
+  table { border-collapse: collapse; width: 100%; } td, th { border: 1px solid #ddd; padding: 0.4rem 0.6rem; text-align: left; }
+  .note { background: #fff8e1; border: 1px solid #f0d48a; border-radius: 8px; padding: 0.8rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Meko Context POC</h1>
+<p>A customer-style reference implementation on the Meko context pattern: a
+synthetic support corpus in one datapack, a LangGraph agent that answers only
+from <code>context_search</code> with citations, a human-approval promotion
+gate for agent learnings, and a token/cost harness. All data on this page is a
+frozen snapshot from the eval run in the repo.</p>
+<div class="note"><strong>Honest scope:</strong> this demo runs against a
+clearly labelled local adapter for Meko's documented API surface, not the
+real Meko server. See the repo README for what is real, what is adapted, and
+what is not covered.</div>
+
+<h2>Frozen eval</h2>
+<div id="eval-summary">Loading snapshot...</div>
+<div id="eval-cases"></div>
+
+<h2>Token / cost harness (measured, frozen question set)</h2>
+<div id="harness"></div>
+
+<h2>Agent answers from the frozen run</h2>
+<div id="qa"></div>
+
+<script>
+fetch('./data/snapshot.json')
+  .then(r => r.json())
+  .then(s => {
+    document.getElementById('eval-summary').innerHTML =
+      '<p><span class="pass">' + s.eval.passed + ' / ' + s.eval.total +
+      ' cases passed</span>, ' + s.eval.failed + ' failed. Ingest: ' +
+      s.ingest_manifest.total_documents + ' documents, ' +
+      s.ingest_manifest.total_chunks + ' chunks, superseded revisions held back: ' +
+      s.ingest_manifest.superseded.join(', ') + '.</p>';
+    document.getElementById('eval-cases').innerHTML = s.eval.results.map(r =>
+      '<div class="card"><strong>' + r.case_id + '</strong> - ' +
+      (r.passed ? '<span class="pass">PASS</span>' : '<span class="fail">FAIL</span>') +
+      (r.failures && r.failures.length ? '<br>' + r.failures.join('; ') : '') +
+      '</div>').join('');
+    const h = s.harness;
+    document.getElementById('harness').innerHTML =
+      '<table><tr><th>Measure</th><th>Full context</th><th>Meko retrieval</th></tr>' +
+      '<tr><td>Input tokens over ' + h.questions + ' frozen questions</td><td>' +
+      h.total_full_context_tokens + '</td><td>' + h.total_retrieval_tokens + '</td></tr>' +
+      '<tr><td>Cost at the labelled reference rate of $' +
+      h.reference_usd_per_1m_input_tokens + ' per 1M input tokens</td><td>$' +
+      h.total_full_context_cost_usd + '</td><td>$' + h.total_retrieval_cost_usd + '</td></tr>' +
+      '<tr><td>Questions answered correctly</td><td>' + h.full_context_correct +
+      ' / ' + h.questions + '</td><td>' + h.retrieval_correct + ' / ' + h.questions +
+      '</td></tr></table>' +
+      '<p>Tokens saved by retrieval on this frozen set: ' + h.total_tokens_saved +
+      ' (' + h.saved_pct + '%). These are this POC\u2019s own measured numbers on a ' +
+      'small synthetic corpus, not a vendor claim.</p>';
+    document.getElementById('qa').innerHTML = s.demo_qa.map(q =>
+      '<div class="card"><strong>Q:</strong> ' + q.question + '<br>' +
+      (q.refused ? '<span class="refused">Refused: no supporting context in the datapack.</span>'
+                 : '<strong>A:</strong> ' + q.answer) +
+      (q.citations && q.citations.length
+        ? '<br>Cited: ' + q.citations.map(c =>
+            '<span class="cite">' + c.type + ': ' +
+            (c.document_id || c.conversation_id || c.memory_id) + '</span>').join(' ')
+        : '') + '</div>').join('');
+  })
+  .catch(e => {
+    document.getElementById('eval-summary').textContent =
+      'Snapshot failed to load: ' + e;
+  });
+</script>
+</body>
+</html>

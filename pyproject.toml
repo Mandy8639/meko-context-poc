@@ -1,0 +1,9 @@
+[project]
+name = "meko-context-poc"
+version = "0.1.0"
+description = "Customer-style proof of concept on the Meko context pattern: datapack connector, LangGraph agent on context_search, promotion gate, frozen eval, token/cost harness."
+requires-python = ">=3.11"
+dependencies = ["langgraph", "langchain-core", "tiktoken", "nltk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,80 @@
+{
+  "questions": 8,
+  "encoding": "cl100k_base",
+  "reference_usd_per_1m_input_tokens": 5.0,
+  "corpus_tokens_full_context_per_question": 468,
+  "total_full_context_tokens": 3744,
+  "total_retrieval_tokens": 1230,
+  "total_tokens_saved": 2514,
+  "saved_pct": 67.1,
+  "total_full_context_cost_usd": 0.01872,
+  "total_retrieval_cost_usd": 0.00615,
+  "full_context_correct": 8,
+  "retrieval_correct": 8,
+  "rows": [
+    {
+      "case_id": "superseded-document",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 225,
+      "tokens_saved": 243,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "cross-agent-shared-context",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 57,
+      "tokens_saved": 411,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "planted-unsupported-fact",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 53,
+      "tokens_saved": 415,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-refund-window",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 324,
+      "tokens_saved": 144,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-severity-1-response",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 169,
+      "tokens_saved": 299,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-backup-retention",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 58,
+      "tokens_saved": 410,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-sso-provider",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 70,
+      "tokens_saved": 398,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-team-plan-price",
+      "full_context_tokens": 468,
+      "retrieval_tokens": 274,
+      "tokens_saved": 194,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    }
+  ]
+}

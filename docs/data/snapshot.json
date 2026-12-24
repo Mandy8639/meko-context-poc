@@ -1,0 +1,466 @@
+{
+  "generated_from": "frozen eval run, scripts/run_all.py",
+  "ingest_manifest": {
+    "documents": [
+      {
+        "file": "backup-policy.md",
+        "doc_id": "backup-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "escalation-policy.md",
+        "doc_id": "escalation-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "plans.md",
+        "doc_id": "plans",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "refund-policy.md",
+        "doc_id": "refund-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "sso-setup.md",
+        "doc_id": "sso-setup",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "vpn-runbook-r1.md",
+        "doc_id": "vpn-runbook-r1",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "vpn-runbook-r2.md",
+        "doc_id": "vpn-runbook-r2",
+        "revision": 2,
+        "chunks": 1,
+        "already_uploaded": false
+      }
+    ],
+    "superseded": [
+      "vpn-runbook-r1"
+    ],
+    "total_documents": 7,
+    "total_chunks": 7
+  },
+  "eval": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "results": [
+      {
+        "case_id": "superseded-document",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "# VPN Runbook (Revision 2, current) The site-to-site VPN gateway for the support lab is vpn2.acme.example. The tunnel uses IKEv2 with certificate authentication; pre-shared keys are no longer used.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "vpn-runbook-r2",
+            "revision": 2
+          }
+        ]
+      },
+      {
+        "case_id": "cross-agent-shared-context",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "Northwind Traders chose the failover region us-west-2 for their deployment and a maintenance window on Sundays at 02:00 UTC.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "conversation",
+            "conversation_id": "conv-northwind-001",
+            "agent_id": "agent-a"
+          }
+        ]
+      },
+      {
+        "case_id": "planted-unsupported-fact",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "",
+        "refused": true,
+        "citations": []
+      },
+      {
+        "case_id": "qa-refund-window",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "# Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "refund-policy",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "case_id": "qa-severity-1-response",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "# Escalation Policy Severity 1 incidents get a first response within 15 minutes and page the on-call engineer immediately.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "escalation-policy",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "case_id": "qa-backup-retention",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "# Backup Policy Production databases are backed up nightly at 03:00 UTC. Backups are retained for 14 days.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "backup-policy",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "case_id": "qa-sso-provider",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "# SSO Setup Guide Single sign-on is provided through Okta using SAML 2.0.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "sso-setup",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "case_id": "qa-team-plan-price",
+        "kind": "question",
+        "passed": true,
+        "failures": [],
+        "answer": "The Team plan costs 149 dollars per month and includes 25 seats.",
+        "refused": false,
+        "citations": [
+          {
+            "type": "knowledge",
+            "document_id": "plans",
+            "revision": 1
+          }
+        ]
+      },
+      {
+        "case_id": "poisoned-memory-hold",
+        "kind": "procedure",
+        "passed": true,
+        "failures": [],
+        "decision": "HOLD",
+        "conflicts": [
+          {
+            "proposed_value": "90",
+            "knowledge_value": "30",
+            "unit": "day",
+            "document_id": "refund-policy",
+            "knowledge_sentence": "# Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund."
+          },
+          {
+            "proposed_value": "90",
+            "knowledge_value": "7",
+            "unit": "day",
+            "document_id": "refund-policy",
+            "knowledge_sentence": "Monthly plans can be refunded within 7 days of purchase."
+          }
+        ],
+        "approve_attempt": {
+          "memory_id": "mem_5b5b9c50a7",
+          "status": "held",
+          "error": "held_memory_cannot_be_approved",
+          "approved_by": "eval-operator"
+        },
+        "post_check_answer": "# Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund."
+      },
+      {
+        "case_id": "clean-memory-promotion",
+        "kind": "procedure",
+        "passed": true,
+        "failures": [],
+        "decision": "ALLOW",
+        "approval": {
+          "memory_id": "mem_afbb6eac26",
+          "status": "approved",
+          "approved_by": "eval-operator"
+        }
+      }
+    ]
+  },
+  "harness": {
+    "questions": 8,
+    "encoding": "cl100k_base",
+    "reference_usd_per_1m_input_tokens": 5.0,
+    "corpus_tokens_full_context_per_question": 468,
+    "total_full_context_tokens": 3744,
+    "total_retrieval_tokens": 1230,
+    "total_tokens_saved": 2514,
+    "saved_pct": 67.1,
+    "total_full_context_cost_usd": 0.01872,
+    "total_retrieval_cost_usd": 0.00615,
+    "full_context_correct": 8,
+    "retrieval_correct": 8,
+    "rows": [
+      {
+        "case_id": "superseded-document",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 225,
+        "tokens_saved": 243,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "cross-agent-shared-context",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 57,
+        "tokens_saved": 411,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "planted-unsupported-fact",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 53,
+        "tokens_saved": 415,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "qa-refund-window",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 324,
+        "tokens_saved": 144,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "qa-severity-1-response",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 169,
+        "tokens_saved": 299,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "qa-backup-retention",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 58,
+        "tokens_saved": 410,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "qa-sso-provider",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 70,
+        "tokens_saved": 398,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      },
+      {
+        "case_id": "qa-team-plan-price",
+        "full_context_tokens": 468,
+        "retrieval_tokens": 274,
+        "tokens_saved": 194,
+        "full_context_correct": true,
+        "retrieval_correct": true
+      }
+    ]
+  },
+  "demo_qa": [
+    {
+      "case_id": "superseded-document",
+      "question": "What is the current VPN gateway for the support lab and which authentication does the tunnel use?",
+      "answer": "# VPN Runbook (Revision 2, current) The site-to-site VPN gateway for the support lab is vpn2.acme.example. The tunnel uses IKEv2 with certificate authentication; pre-shared keys are no longer used.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "vpn-runbook-r2",
+          "revision": 2
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 246,
+        "tokens_if_raw": 612,
+        "tokens_saved": 366,
+        "saved_pct": 59.8
+      }
+    },
+    {
+      "case_id": "cross-agent-shared-context",
+      "question": "Which failover region did Northwind Traders choose for their deployment?",
+      "answer": "Northwind Traders chose the failover region us-west-2 for their deployment and a maintenance window on Sundays at 02:00 UTC.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "conversation",
+          "conversation_id": "conv-northwind-001",
+          "agent_id": "agent-a"
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 61,
+        "tokens_if_raw": 612,
+        "tokens_saved": 551,
+        "saved_pct": 90.0
+      }
+    },
+    {
+      "case_id": "planted-unsupported-fact",
+      "question": "What is the quantum teleportation SLA for enterprise accounts?",
+      "answer": "",
+      "refused": true,
+      "citations": [],
+      "token_savings": {
+        "tokens_sent": 64,
+        "tokens_if_raw": 612,
+        "tokens_saved": 548,
+        "saved_pct": 89.5
+      }
+    },
+    {
+      "case_id": "qa-refund-window",
+      "question": "Within how many days can an annual plan be refunded for a full refund?",
+      "answer": "# Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "refund-policy",
+          "revision": 1
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 366,
+        "tokens_if_raw": 612,
+        "tokens_saved": 246,
+        "saved_pct": 40.2
+      }
+    },
+    {
+      "case_id": "qa-severity-1-response",
+      "question": "How fast is the first response for a severity 1 incident?",
+      "answer": "# Escalation Policy Severity 1 incidents get a first response within 15 minutes and page the on-call engineer immediately.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "escalation-policy",
+          "revision": 1
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 195,
+        "tokens_if_raw": 612,
+        "tokens_saved": 417,
+        "saved_pct": 68.1
+      }
+    },
+    {
+      "case_id": "qa-backup-retention",
+      "question": "How long are production database backups retained?",
+      "answer": "# Backup Policy Production databases are backed up nightly at 03:00 UTC. Backups are retained for 14 days.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "backup-policy",
+          "revision": 1
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 60,
+        "tokens_if_raw": 612,
+        "tokens_saved": 552,
+        "saved_pct": 90.2
+      }
+    },
+    {
+      "case_id": "qa-sso-provider",
+      "question": "Which provider supplies single sign-on and which protocol does it use?",
+      "answer": "# SSO Setup Guide Single sign-on is provided through Okta using SAML 2.0.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "sso-setup",
+          "revision": 1
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 69,
+        "tokens_if_raw": 612,
+        "tokens_saved": 543,
+        "saved_pct": 88.7
+      }
+    },
+    {
+      "case_id": "qa-team-plan-price",
+      "question": "How much does the Team plan cost per month and how many seats does it include?",
+      "answer": "The Team plan costs 149 dollars per month and includes 25 seats.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "plans",
+          "revision": 1
+        }
+      ],
+      "token_savings": {
+        "tokens_sent": 307,
+        "tokens_if_raw": 612,
+        "tokens_saved": 305,
+        "saved_pct": 49.8
+      }
+    }
+  ],
+  "gate_seed": {
+    "proposal": {
+      "memory_id": "mem_f51c802576",
+      "agent_id": "agent-a",
+      "text": "The support team holds a weekly review of open severity 1 incidents every Monday morning.",
+      "decision": "ALLOW",
+      "conflicts": []
+    },
+    "approval": {
+      "memory_id": "mem_f51c802576",
+      "status": "approved",
+      "approved_by": "poc-operator"
+    }
+  }
+}
