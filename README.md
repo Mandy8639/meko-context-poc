@@ -36,6 +36,8 @@ Demo (frozen data, no server needed): https://mandy8639.github.io/meko-context-p
 
 ## Measured results (this POC's own numbers, frozen set)
 
+Against the local adapter:
+
 - Eval: 10 of 10 frozen cases pass, including 0 false allows on the planted
   unsupported-fact question and the poisoned-memory hold.
 - Tests: 8 pytest tests, all passing.
@@ -45,32 +47,65 @@ Demo (frozen data, no server needed): https://mandy8639.github.io/meko-context-p
   8 of 8 questions correctly. At the labelled reference rate of $5.00 per
   1M input tokens, the two arms cost $0.01872 and $0.00615 for the set.
   The reference rate is a comparison device, not a vendor quote.
+
+Against the real Meko server (version 1.20261215.0, local, Dec 24, 2026;
+`scripts/run_real_meko.py`, full detail in
+`results/real-meko-eval-results.json` and
+`results/real-meko-harness-results.json`):
+
+- Eval: 10 of 10 frozen cases pass on the real server too, including the
+  superseded-document case, the cross-agent shared-context case, the
+  planted unsupported-fact refusal, and both gate procedures.
+- Harness, same 8 frozen questions: full context sent 3,848 input tokens
+  total (481 per question); retrieval through the real `context_search`
+  sent 632 total. That is 3,216 tokens saved, 83.6 percent. Both arms
+  answered 8 of 8 correctly. At the same reference rate the two arms cost
+  $0.01924 and $0.00316 for the set. The full-context figure differs from
+  the adapter run because the real transport counts whole document bodies
+  where the adapter counts its 700-character chunks; the retrieval figure
+  is what the real hybrid search actually returned.
 - These numbers are deliberately not Yugabyte's published figures. Their
   internal datapacks and the LoCoMo benchmark are theirs; this repo
   reports only what it measured itself, with denominators shown.
 
 ## Real Meko vs the local adapter (read this before judging)
 
-The POC was built against Meko's documented API surface. The real Meko
-server was **not** run in this environment: it ships as a prebuilt binary
-installed from mekodata.ai, and executing that third-party install was not
-cleared here. Instead, `src/meko_adapter.py` implements the documented MCP
+The POC was built against Meko's documented API surface, and it now runs
+against both backends. `src/meko_adapter.py` implements the documented MCP
 tool surface in-process (`datapack_create`, `knowledgebase_upload`,
 `knowledgebase_search`, `memory_add`, `memory_search`, `context_search`
-with the documented return shape, including `token_savings`). Differences
-from real Meko, stated plainly:
+with the documented return shape, including `token_savings`).
+`src/meko_real.py` is the same interface over the real Meko server: the
+prebuilt binary from mekodata.ai (installed with the vendor installer,
+checksum verified, inspected before it ran), serving MCP at
+`127.0.0.1:7777/mcp`. The swap was a transport change, as designed: the
+connector, agent, gate, eval, and harness call only this surface in both
+runs. The real-server run is `scripts/run_real_meko.py`.
 
-- Storage is in-process, not YugabyteDB.
-- Search is lexical overlap, not Meko's hybrid vector and full-text search
-  over YugabyteDB. Scores and rankings will differ from the real product.
-- Memory promotion is enforced by the adapter plus the gate in this repo;
-  real Meko governs promotion in its own product surface.
+Differences the real run exposed, stated plainly:
 
-Swapping the adapter for the real MCP endpoint is a transport change: the
-connector, agent, gate, eval, and harness all call the documented surface
-and nothing else. That swap is the first step in the playbook's production
-section, and it is labelled PARTIAL in the build report until it is done
-against the real server.
+- Real search is hybrid (vector plus full-text with a reranker) over
+  YugabyteDB; the adapter's is lexical overlap. Rankings differ, and on
+  this corpus the real search returned tighter context (632 retrieval
+  tokens vs the adapter's 1,230 across the same 8 questions).
+- Real Meko has no proposed or held memory state: an added memory is
+  searchable, and `memory_promote` is what moves it into the shared
+  knowledge base. The gate therefore holds proposals outside Meko in
+  the real transport: nothing is sent to Meko until a human approves,
+  and approval is the moment `memory_add` plus `memory_promote` run.
+  A held proposal never reaches Meko at all.
+- Real Meko has no supersede concept. The real transport records
+  superseded document ids and filters those documents out of search
+  results client-side; the superseded-document case passes that way.
+- Smaller shape differences: most tools require a `conversation_id`;
+  `datapack_create` takes no description; knowledge uploads are
+  file-based and index asynchronously (the transport polls search
+  until a document's chunks appear; `knowledgebase_document_status`
+  answered NOT_FOUND for the key the upload returned while the document
+  indexed fine); `conversation_add_message` takes an input/output pair
+  per call; conversation hits carry their text in a `content` field;
+  and the real `token_savings` shape differs from the documented one.
+  Each is bridged in `meko_real.py` and listed in its docstring.
 
 ## What this POC does not claim
 
@@ -98,11 +133,23 @@ PYTHONPATH=src .venv/bin/python -m pytest tests/ -q
 
 `scripts/run_all.py` writes `results/eval-results.json`,
 `results/harness-results.json`, and the frozen snapshot the demo page
-renders at `docs/data/snapshot.json`.
+renders at `docs/data/snapshot.json` (the demo renders the adapter run).
+
+To run the same eval and harness against a real local Meko server
+(installed from mekodata.ai, running on 127.0.0.1:7777):
+
+```sh
+.venv/bin/python scripts/run_real_meko.py
+```
+
+That writes `results/real-meko-eval-results.json` and
+`results/real-meko-harness-results.json`. It deletes and recreates the
+`acme-support-context` datapack on that server, so the run starts empty.
 
 ## Layout
 
 - `src/meko_adapter.py` - local stand-in for the documented Meko surface
+- `src/meko_real.py` - the same surface over the real Meko MCP endpoint
 - `src/connector.py` - corpus ingest with revision handling
 - `src/agent.py` - LangGraph agent, context_search only, cited answers
 - `src/gate.py` - human-approval promotion gate with contradiction screen

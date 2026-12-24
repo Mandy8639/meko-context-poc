@@ -1,0 +1,81 @@
+{
+  "questions": 8,
+  "encoding": "cl100k_base",
+  "reference_usd_per_1m_input_tokens": 5.0,
+  "corpus_tokens_full_context_per_question": 481,
+  "total_full_context_tokens": 3848,
+  "total_retrieval_tokens": 632,
+  "total_tokens_saved": 3216,
+  "saved_pct": 83.6,
+  "total_full_context_cost_usd": 0.01924,
+  "total_retrieval_cost_usd": 0.00316,
+  "full_context_correct": 8,
+  "retrieval_correct": 8,
+  "rows": [
+    {
+      "case_id": "superseded-document",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 94,
+      "tokens_saved": 387,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "cross-agent-shared-context",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 57,
+      "tokens_saved": 424,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "planted-unsupported-fact",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 125,
+      "tokens_saved": 356,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-refund-window",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 67,
+      "tokens_saved": 414,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-severity-1-response",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 90,
+      "tokens_saved": 391,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-backup-retention",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 64,
+      "tokens_saved": 417,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-sso-provider",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 77,
+      "tokens_saved": 404,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    },
+    {
+      "case_id": "qa-team-plan-price",
+      "full_context_tokens": 481,
+      "retrieval_tokens": 58,
+      "tokens_saved": 423,
+      "full_context_correct": true,
+      "retrieval_correct": true
+    }
+  ],
+  "backend": "real Meko server via MCP (meko_real)"
+}

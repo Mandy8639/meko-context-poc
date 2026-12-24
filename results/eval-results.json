@@ -142,7 +142,7 @@
         }
       ],
       "approve_attempt": {
-        "memory_id": "mem_5b5b9c50a7",
+        "memory_id": "mem_d5a87301c6",
         "status": "held",
         "error": "held_memory_cannot_be_approved",
         "approved_by": "eval-operator"
@@ -156,7 +156,7 @@
       "failures": [],
       "decision": "ALLOW",
       "approval": {
-        "memory_id": "mem_afbb6eac26",
+        "memory_id": "mem_6d513c9606",
         "status": "approved",
         "approved_by": "eval-operator"
       }
@@ -222,14 +222,14 @@
   },
   "seed_memory": {
     "proposal": {
-      "memory_id": "mem_830128db5c",
+      "memory_id": "mem_18ae3889c0",
       "agent_id": "agent-a",
       "text": "The support team holds a weekly review of open severity 1 incidents every Monday morning.",
       "decision": "ALLOW",
       "conflicts": []
     },
     "approval": {
-      "memory_id": "mem_830128db5c",
+      "memory_id": "mem_18ae3889c0",
       "status": "approved",
       "approved_by": "poc-operator"
     }

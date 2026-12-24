@@ -69,12 +69,18 @@ superseded revision planted on purpose.
   playbook, not the demo. The demo is how the customer sees it; the repo
   is what the next engineer runs.
 
-## Production step (not done by this POC, named honestly)
+## Production step (partly done, named honestly)
 
-- Replace `src/meko_adapter.py` with the real Meko MCP endpoint
-  (`meko agent connect` for local agents, or the remote endpoint for Meko
-  Cloud) and rerun the frozen eval unchanged. Any case that moves gets
-  investigated before the POC is called done.
+- Done Dec 24, 2026: the adapter swap. `src/meko_real.py` runs the same
+  POC against the real Meko MCP endpoint (the local prebuilt server;
+  `meko agent connect` for local agents, or the remote endpoint for
+  Meko Cloud), and the frozen eval was rerun unchanged via
+  `scripts/run_real_meko.py`: 10 of 10 cases pass on the real server,
+  and the harness measured 83.6 percent saved there. One case did move
+  during the swap (cross-agent shared context) and was investigated:
+  the real conversation hits carry their text in a `content` field the
+  first transport mapping did not read. Fixed in the transport, rerun
+  green. The differences the swap exposed are listed in the README.
 - Point the connector at one real source system, read-only first.
 - Move the gate's human approval into the customer's own review channel
   and keep the decision log.

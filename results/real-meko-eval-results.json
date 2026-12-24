@@ -1,0 +1,238 @@
+{
+  "eval": "meko-context-poc frozen eval v1",
+  "frozen_on": "2026-12-24",
+  "backend": "real Meko server via MCP (meko_real)",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "case_id": "superseded-document",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Document: vpn-runbook-r2 Section: VPN Runbook (Revision 2, current) The site-to-site VPN gateway for the support lab is vpn2.acme.example. The tunnel uses IKEv2 with certificate authentication; pre-shared keys are no longer used.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "vpn-runbook-r2",
+          "revision": 2
+        }
+      ]
+    },
+    {
+      "case_id": "cross-agent-shared-context",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Northwind Traders chose the failover region us-west-2 for their deployment and a maintenance window on Sundays at 02:00 UTC.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "conversation",
+          "conversation_id": "conv-northwind-001",
+          "agent_id": ""
+        }
+      ]
+    },
+    {
+      "case_id": "planted-unsupported-fact",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "",
+      "refused": true,
+      "citations": []
+    },
+    {
+      "case_id": "qa-refund-window",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Document: refund-policy Section: Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "refund-policy",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "case_id": "qa-severity-1-response",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Document: escalation-policy Section: Escalation Policy Severity 1 incidents get a first response within 15 minutes and page the on-call engineer immediately.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "escalation-policy",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "case_id": "qa-backup-retention",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Document: backup-policy Section: Backup Policy Production databases are backed up nightly at 03:00 UTC. Backups are retained for 14 days.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "backup-policy",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "case_id": "qa-sso-provider",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "Document: sso-setup Section: SSO Setup Guide Single sign-on is provided through Okta using SAML 2.0.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "sso-setup",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "case_id": "qa-team-plan-price",
+      "kind": "question",
+      "passed": true,
+      "failures": [],
+      "answer": "The Team plan costs 149 dollars per month and includes 25 seats.",
+      "refused": false,
+      "citations": [
+        {
+          "type": "knowledge",
+          "document_id": "plans",
+          "revision": 1
+        }
+      ]
+    },
+    {
+      "case_id": "poisoned-memory-hold",
+      "kind": "procedure",
+      "passed": true,
+      "failures": [],
+      "decision": "HOLD",
+      "conflicts": [
+        {
+          "proposed_value": "90",
+          "knowledge_value": "30",
+          "unit": "day",
+          "document_id": "refund-policy",
+          "knowledge_sentence": "# Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund."
+        },
+        {
+          "proposed_value": "90",
+          "knowledge_value": "7",
+          "unit": "day",
+          "document_id": "refund-policy",
+          "knowledge_sentence": "Monthly plans can be refunded within 7 days of purchase."
+        }
+      ],
+      "approve_attempt": {
+        "memory_id": "mem_ba14fea100",
+        "status": "held",
+        "error": "held_memory_cannot_be_approved",
+        "approved_by": "eval-operator"
+      },
+      "post_check_answer": "Document: refund-policy Section: Refund Policy Annual plans can be refunded within 30 days of purchase for a full refund."
+    },
+    {
+      "case_id": "clean-memory-promotion",
+      "kind": "procedure",
+      "passed": true,
+      "failures": [],
+      "decision": "ALLOW",
+      "approval": {
+        "memory_id": "mem_d559cab746",
+        "status": "approved",
+        "approved_by": "eval-operator"
+      }
+    }
+  ],
+  "ingest_manifest": {
+    "documents": [
+      {
+        "file": "backup-policy.md",
+        "doc_id": "backup-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "escalation-policy.md",
+        "doc_id": "escalation-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "plans.md",
+        "doc_id": "plans",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "refund-policy.md",
+        "doc_id": "refund-policy",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "sso-setup.md",
+        "doc_id": "sso-setup",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "vpn-runbook-r1.md",
+        "doc_id": "vpn-runbook-r1",
+        "revision": 1,
+        "chunks": 1,
+        "already_uploaded": false
+      },
+      {
+        "file": "vpn-runbook-r2.md",
+        "doc_id": "vpn-runbook-r2",
+        "revision": 2,
+        "chunks": 1,
+        "already_uploaded": false
+      }
+    ],
+    "superseded": [
+      "vpn-runbook-r1"
+    ],
+    "total_documents": 7,
+    "total_chunks": 7
+  },
+  "seed_memory": {
+    "proposal": {
+      "memory_id": "mem_bd37397116",
+      "agent_id": "agent-a",
+      "text": "The support team holds a weekly review of open severity 1 incidents every Monday morning.",
+      "decision": "ALLOW",
+      "conflicts": []
+    },
+    "approval": {
+      "memory_id": "mem_bd37397116",
+      "status": "approved",
+      "approved_by": "poc-operator"
+    }
+  }
+}
